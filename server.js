@@ -34,6 +34,16 @@ const User = mongoose.model('User', userSchema);
 // =====================
 // المسارات
 // =====================
+// مسار لعرض كل المستخدمين (JSON)
+
+app.get('/users', async (req, res) => {
+  try {
+    const users = await User.find();
+    res.json(users);
+  } catch (err) {
+    res.status(500).send('خطأ في الخادم');
+  }
+});
 
 // الصفحة الرئيسية → إعادة توجيه لتسجيل الدخول
 app.get('/', (req, res) => res.redirect('/login'));
