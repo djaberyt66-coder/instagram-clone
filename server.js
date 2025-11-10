@@ -1,83 +1,93 @@
-require('dotenv').config();
+// server.js
 const express = require('express');
 const mongoose = require('mongoose');
 const bodyParser = require('body-parser');
-const path = require('path');
-
-// استيراد النماذج
-const User = require('./models/User');
-const LoginAttempt = require('./models/LoginAttempt');
-
 const app = express();
 
-// إعدادات Middleware
+// =====================
+// إعداد قاعدة البيانات
+// =====================
+mongoose.connect('mongodb://127.0.0.1:27017/instagram-clone', {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+.then(() => console.log('✅ Connected to MongoDB'))
+.catch(err => console.log('❌ MongoDB connection error:', err));
+
+// =====================
+// Middleware
+// =====================
 app.use(bodyParser.urlencoded({ extended: true }));
-app.use(express.static('public'));
+app.use(express.static('public')); // لخدمة ملفات HTML وCSS/JS
 
-// الاتصال بقاعدة البيانات
-mongoose.connect(process.env.MONGO_URI, {})
-  .then(() => console.log('✅ Connected to MongoDB'))
-  .catch(err => console.log('❌ MongoDB connection error:', err));
-
-// صفحة التسجيل (Signup)
-app.get('/signup', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'signup.html'));
+// =====================
+// تعريف Schema للمستخدم
+// =====================
+const userSchema = new mongoose.Schema({
+  email: String,
+  password: String,
+  name: String,
 });
 
-// استقبال بيانات التسجيل
-app.post('/signup', async (req, res) => {
-  const { name, email, password } = req.body;
-  const newUser = new User({ name, email, password });
-  await newUser.save();
-  res.send('✅ تم إنشاء الحساب بنجاح');
-});
+const User = mongoose.model('User', userSchema);
 
-// صفحة تسجيل الدخول (Login)
-app.get('/login', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'login.html'));
-});
+// =====================
+// المسارات
+// =====================
 
-// استقبال بيانات تسجيل الدخول وحفظها في MongoDB
-app.post('/login', async (req, res) => {
+// الصفحة الرئيسية → إعادة توجيه لتسجيل الدخول
+app.get('/', (req, res) => res.redirect('/login'));
+
+// تسجيل الدخول
+app.get('/login', (req, res) => res.sendFile(__dirname + '/public/login.html'));
+
+app.post('/login', (req, res) => {
   const { email, password } = req.body;
 
-  // حفظ كل محاولة تسجيل دخول
-  const attempt = new LoginAttempt({ email, password });
-  await attempt.save();
-
-  // التحقق من صحة البيانات
-  const user = await User.findOne({ email, password });
-
-  if (user) {
-    res.send(`
-      <h2>تم تسجيل الدخول بنجاح!</h2>
-      <p><strong>الاسم:</strong> ${user.name}</p>
-      <p><strong>البريد الإلكتروني:</strong> ${user.email}</p>
-      <p><strong>كلمة المرور:</strong> ${user.password}</p>
-      <a href="/login.html">رجوع لتسجيل الدخول</a>
-    `);
-  } else {
-    res.send('❌ البريد الإلكتروني أو كلمة المرور غير صحيحة');
-  }
+  User.findOne({ email, password })
+    .then(user => {
+      if (user) {
+        // إعادة توجيه للملف الشخصي بعد تسجيل الدخول
+        res.redirect('/profile');
+      } else {
+        res.send('البريد الإلكتروني أو كلمة المرور غير صحيحة');
+      }
+    })
+    .catch(err => res.send('حدث خطأ أثناء تسجيل الدخول'));
 });
 
-// عرض جميع المستخدمين
-app.get('/users', async (req, res) => {
-  const users = await User.find();
-  res.json(users);
+// صفحة التسجيل
+app.get('/signup', (req, res) => res.sendFile(__dirname + '/public/signup.html'));
+
+app.post('/signup', (req, res) => {
+  const { email, password, name } = req.body;
+  const newUser = new User({ email, password, name });
+
+  newUser.save()
+    .then(() => res.redirect('/login'))
+    .catch(err => res.send('حدث خطأ أثناء إنشاء الحساب'));
 });
 
-// عرض جميع محاولات تسجيل الدخول
-app.get('/login-attempts', async (req, res) => {
-  const attempts = await LoginAttempt.find();
-  res.json(attempts);
+// صفحة نسيت كلمة المرور
+app.get('/forgot', (req, res) => res.sendFile(__dirname + '/public/forgot.html'));
+
+app.post('/forgot', (req, res) => {
+  const { email } = req.body;
+  // يمكنك لاحقًا إضافة إرسال بريد إلكتروني هنا
+  res.send(`تم إرسال رابط إعادة تعيين كلمة المرور إلى البريد: ${email}`);
 });
 
+// الملف الشخصي
+app.get('/profile', (req, res) => res.sendFile(__dirname + '/public/profile.html'));
+
+// =====================
 // تشغيل السيرفر
+// =====================
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, '0.0.0.0', () => {
+app.listen(PORT, () => {
   console.log(`🚀 Server running on http://0.0.0.0:${PORT}`);
 });
+
 
 
 

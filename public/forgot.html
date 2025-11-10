@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نسيت كلمة المرور • Instagram</title>
+<style>
+body {font-family:sans-serif; background:#fafafa; display:flex; justify-content:center; align-items:center; height:100vh; margin:0;}
+.card {background:#fff; padding:32px; border:1px solid #dbdbdb; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,0.08); max-width:350px; width:100%; text-align:center;}
+input {width:100%; padding:10px; margin:10px 0; border:1px solid #dbdbdb; border-radius:6px;}
+button {width:100%; padding:10px; border:none; border-radius:6px; background:#3897f0; color:#fff; font-weight:600; cursor:pointer;}
+a {display:block; margin-top:12px; color:#385185; text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>نسيت كلمة المرور</h2>
+  <form action="/forgot" method="POST">
+    <input type="email" name="email" placeholder="أدخل بريدك الإلكتروني" required>
+    <button type="submit">إرسال رابط إعادة التعيين</button>
+  </form>
+  <a href="/login.html">العودة لتسجيل الدخول</a>
+</div>
+</body>
+</html>
